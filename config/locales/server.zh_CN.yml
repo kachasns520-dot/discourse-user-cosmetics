@@ -1,0 +1,42 @@
+zh_CN:
+  site_settings:
+    discourse_user_cosmetics_enabled: "启用「用户装扮」插件（头像框、名牌、用户卡片装饰）。"
+    discourse_user_cosmetics_avatar_frames_enabled: "允许成员装备头像框。"
+    discourse_user_cosmetics_nameplates_enabled: "允许成员装备名牌。"
+    discourse_user_cosmetics_card_decorations_enabled: "允许成员装备用户卡片装饰。"
+    discourse_user_cosmetics_profile_effects_enabled: "允许成员装备资料页特效（用户卡片四周的分层动效）。"
+    discourse_user_cosmetics_frame_overhang_percent: "头像框往外伸出多少，按头像大小的百分比算。"
+    discourse_user_cosmetics_max_image_kb: "装扮图片的额外大小上限（KB）。填 0 就用论坛的全局上限。"
+
+    humanized_names:
+      discourse_user_cosmetics_enabled: "启用用户装扮"
+      discourse_user_cosmetics_avatar_frames_enabled: "允许装备头像框"
+      discourse_user_cosmetics_nameplates_enabled: "允许装备名牌"
+      discourse_user_cosmetics_card_decorations_enabled: "允许装备卡片装饰"
+      discourse_user_cosmetics_profile_effects_enabled: "允许装备资料页特效"
+      discourse_user_cosmetics_frame_overhang_percent: "头像框外扩比例（%）"
+      discourse_user_cosmetics_max_image_kb: "装扮图片大小上限（KB）"
+
+  discourse_user_cosmetics:
+    title: "用户装扮"
+    errors:
+      upload_missing: "对应的图片文件已经不在了"
+      unsupported_image_format: "必须使用 PNG、JPG、JPEG、GIF 或 WEBP 格式"
+      image_too_large: "不能超过 %{max_kb} KB"
+      invalid_image_url: "必须是安全的插件/上传路径，或有效的 HTTPS 链接"
+
+  activerecord:
+    errors:
+      models:
+        discourse_user_cosmetics/item:
+          attributes:
+            gradient_from:
+              invalid: "要填颜色代码，比如 #FF9900"
+            gradient_to:
+              invalid: "要填颜色代码，比如 #FF9900"
+            glow_color:
+              invalid: "要填颜色代码，比如 #FF9900"
+            rarity_color:
+              invalid: "要填颜色代码，比如 #FF9900"
+            slug:
+              taken: "已经被另一件同类装扮用了"
