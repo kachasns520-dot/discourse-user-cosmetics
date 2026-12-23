@@ -2,9 +2,9 @@
 
 All notable changes to `discourse-user-cosmetics` are documented here.
 
-The current roadmap has been merged to `main`, but its release version/tag has not been assigned yet. Until that release decision is made, the completed work remains under **Unreleased**.
+Release notes for 2.0.0.
 
-## Unreleased
+## [2.0.0] - 2026-12-23
 
 ### Added
 
@@ -14,6 +14,7 @@ The current roadmap has been merged to `main`, but its release version/tag has n
 - Native profile cosmetic showcase with an ordered, entitlement-validated public presentation contract.
 - Versioned Integration Contract v1 manifest with capability discovery for ownership, entitlements, grants, selections, loadouts, and showcase support.
 - Native admin/catalog release improvements included by the final release candidate.
+- Simplified Chinese (zh_CN) client and server locales.
 
 ### Changed
 
@@ -25,6 +26,7 @@ The current roadmap has been merged to `main`, but its release version/tag has n
 
 - Reconciled cosmetic state with server truth during bootstrap so stale selections are not retained on mobile/current-user surfaces after refresh.
 - Improved stylesheet/cache reconciliation for late-mounted cosmetic surfaces.
+- Deferred current-user live-sync out of the render pass and disabled the profile-primary mount that caused an infinite re-render loop.
 
 ### Compatibility
 

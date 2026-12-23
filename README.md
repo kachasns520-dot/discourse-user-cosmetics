@@ -62,7 +62,7 @@ hooks:
     - exec:
         cd: $home/plugins
         cmd:
-          - git clone https://github.com/dupless54/discourse-user-cosmetics.git
+          - git clone --branch v2.0.0 --depth 1 https://github.com/dupless54/discourse-user-cosmetics.git
 ```
 
 Rebuild Discourse:
