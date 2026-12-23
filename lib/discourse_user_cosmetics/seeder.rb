@@ -21,11 +21,11 @@ module ::DiscourseUserCosmetics
 
     def self.seed_frames!
       [
-        { name: "Altın Halka", file: "frame-gold.png", rarity_label: "Efsanevi", rarity_color: "#f4b942" },
-        { name: "Neon Mor", file: "frame-neon-purple.png", rarity_label: "Nadir", rarity_color: "#b24bf3" },
-        { name: "Alev Çemberi", file: "frame-fire.png", rarity_label: "Nadir", rarity_color: "#ff6b35" },
-        { name: "Buz Mavisi", file: "frame-ice.png", rarity_label: "Sıradan", rarity_color: "#4fd3e8" },
-        { name: "Orman Yaprağı", file: "frame-leaf.png", rarity_label: "Sıradan", rarity_color: "#4caf50" },
+        { name: "Golden Ring", file: "frame-gold.png", rarity_label: "Legendary", rarity_color: "#f4b942" },
+        { name: "Neon Purple", file: "frame-neon-purple.png", rarity_label: "Rare", rarity_color: "#b24bf3" },
+        { name: "Fire Ring", file: "frame-fire.png", rarity_label: "Rare", rarity_color: "#ff6b35" },
+        { name: "Ice Blue", file: "frame-ice.png", rarity_label: "Common", rarity_color: "#4fd3e8" },
+        { name: "Forest Leaf", file: "frame-leaf.png", rarity_label: "Common", rarity_color: "#4caf50" },
       ].each_with_index do |f, i|
         DiscourseUserCosmetics::Item.create!(
           kind: "avatar_frame",
@@ -41,11 +41,11 @@ module ::DiscourseUserCosmetics
 
     def self.seed_nameplates!
       [
-        { name: "Gün Batımı", gradient_from: "#ff512f", gradient_to: "#f09819" },
-        { name: "Okyanus", gradient_from: "#2193b0", gradient_to: "#6dd5ed" },
-        { name: "Zümrüt", gradient_from: "#11998e", gradient_to: "#38ef7d" },
-        { name: "Gece Yarısı", gradient_from: "#0f2027", gradient_to: "#2c5364" },
-        { name: "Pembe Düş", gradient_from: "#ee9ca7", gradient_to: "#ffdde1" },
+        { name: "Sunset", gradient_from: "#ff512f", gradient_to: "#f09819" },
+        { name: "Ocean", gradient_from: "#2193b0", gradient_to: "#6dd5ed" },
+        { name: "Emerald", gradient_from: "#11998e", gradient_to: "#38ef7d" },
+        { name: "Midnight", gradient_from: "#0f2027", gradient_to: "#2c5364" },
+        { name: "Pink Dream", gradient_from: "#ee9ca7", gradient_to: "#ffdde1" },
       ].each_with_index do |n, i|
         DiscourseUserCosmetics::Item.create!(
           kind: "nameplate",
@@ -60,9 +60,9 @@ module ::DiscourseUserCosmetics
 
     def self.seed_card_decorations!
       [
-        { name: "Yıldız Tozu", file: "card-stardust.png" },
-        { name: "Orman", file: "card-forest.png" },
-        { name: "Volkanik", file: "card-lava.png" },
+        { name: "Stardust", file: "card-stardust.png" },
+        { name: "Forest", file: "card-forest.png" },
+        { name: "Volcanic", file: "card-lava.png" },
       ].each_with_index do |d, i|
         DiscourseUserCosmetics::Item.create!(
           kind: "card_decoration",

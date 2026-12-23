@@ -22,7 +22,7 @@ The plugin owns the cosmetic catalog, user entitlements, direct grants, active s
 - Group-based access, defaults, direct user grants, rarity metadata, and administrator catalog management.
 - Persistent Discourse upload references for cosmetic media.
 - Responsive administrator and user interfaces using Discourse theme variables.
-- English and Turkish localization.
+- English, Turkish, and Simplified Chinese localization.
 
 ## Completed Roadmap Highlights
 

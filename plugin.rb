@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # name: discourse-user-cosmetics
-# about: Discord tarzı kullanıcı kozmetikleri -- avatar çerçeveleri, isim plakaları, kullanıcı kartı dekorasyonları ve profil efektleri.
+# about: Native user cosmetics catalog with avatar frames, nameplates, user-card decorations, and layered profile effects.
 # version: 1.2.0
 # authors: dupless54
 # url: https://github.com/dupless54/discourse-user-cosmetics

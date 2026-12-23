@@ -15,7 +15,7 @@ module ::DiscourseUserCosmetics
       css = +"/* discourse-user-cosmetics: generated styles */\n\n"
 
       # ==========================================
-      # 1. AVATAR ÇERÇEVELERİ
+      # 1. Avatar Frames
       # ==========================================
       if SiteSetting.discourse_user_cosmetics_avatar_frames_enabled
         overhang = SiteSetting.discourse_user_cosmetics_frame_overhang_percent.to_i.clamp(0, 60)
@@ -57,7 +57,7 @@ module ::DiscourseUserCosmetics
       end
 
       # ==========================================
-      # 2. İSİM PLAKALARI (Metin Arkası Animasyon)
+      # 2. Nameplates (animated text background)
       # ==========================================
       if SiteSetting.discourse_user_cosmetics_nameplates_enabled
         css << "/* --- Username Nameplates --- */\n"
@@ -91,7 +91,7 @@ module ::DiscourseUserCosmetics
           # so those native paths never receive duplicate pseudo-elements.
           css << %(.#{post_nameplate_class}, a.mention.#{mention_nameplate_class}, #{ambient_nameplate_selector} {\n)
           css << "  position: relative !important;\n"
-          css << "  isolation: isolate; /* Efektin postun arkasına düşmesini %100 engeller */\n"
+          css << "  isolation: isolate; /* Keep the effect behind the post */\n"
           css << "  padding: 2px 6px;\n"
           css << "  border-radius: 6px;\n"
           css << "  color: #ffffff !important;\n"
@@ -114,7 +114,7 @@ module ::DiscourseUserCosmetics
           css << "  #{bg_css}\n"
           css << "  background-size: cover;\n"
           css << "  background-position: center;\n"
-          css << "  z-index: -1; /* Sadece ismin arkasında durması için -1 */\n"
+          css << "  z-index: -1; /* Keep the effect behind the name */\n"
           css << "  border-radius: inherit;\n"
           css << "}\n\n"
         end
