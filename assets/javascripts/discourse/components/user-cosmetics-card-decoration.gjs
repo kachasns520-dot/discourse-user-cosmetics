@@ -1,10 +1,10 @@
 import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
 import { get } from "@ember/object";
-import { htmlSafe } from "@ember/template";
-import { later, cancel } from "@ember/runloop";
+import { cancel, later } from "@ember/runloop";
+import { trustHTML } from "@ember/template";
 import { modifier } from "ember-modifier";
-import { prefersReducedMotion } from "../lib/duc-motion";
+import { prefersReducedMotion } from "../lib/duc-motion.js";
 
 const CARD_SELECTOR = "#user-card, .user-card";
 
@@ -37,30 +37,6 @@ export default class UserCosmeticsCardDecoration extends Component {
     this.startLoop();
   }
 
-  startLoop() {
-    if (prefersReducedMotion()) {
-      this.isPlaying = false;
-      return;
-    }
-
-    if (this.decoration?.image_url) {
-      this.scheduleNextToggle();
-    }
-  }
-
-  scheduleNextToggle() {
-    const delay = this.isPlaying ? 4000 : 10000;
-
-    this.timer = later(
-      this,
-      () => {
-        this.isPlaying = !this.isPlaying;
-        this.scheduleNextToggle();
-      },
-      delay
-    );
-  }
-
   willDestroy() {
     super.willDestroy();
     if (this.timer) {
@@ -83,10 +59,34 @@ export default class UserCosmeticsCardDecoration extends Component {
   get bannerStyle() {
     const d = this.decoration;
     if (!d || !d.gradient_from || !d.gradient_to) {
-      return htmlSafe("");
+      return trustHTML("");
     }
-    return htmlSafe(
+    return trustHTML(
       `background: linear-gradient(135deg, ${d.gradient_from}, ${d.gradient_to});`
+    );
+  }
+
+  startLoop() {
+    if (prefersReducedMotion()) {
+      this.isPlaying = false;
+      return;
+    }
+
+    if (this.decoration?.image_url) {
+      this.scheduleNextToggle();
+    }
+  }
+
+  scheduleNextToggle() {
+    const delay = this.isPlaying ? 4000 : 10000;
+
+    this.timer = later(
+      this,
+      () => {
+        this.isPlaying = !this.isPlaying;
+        this.scheduleNextToggle();
+      },
+      delay
     );
   }
 

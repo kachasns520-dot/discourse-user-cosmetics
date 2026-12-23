@@ -1,10 +1,10 @@
 import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
-import { action } from "@ember/object";
 import { on } from "@ember/modifier";
+import { action } from "@ember/object";
 import { ajax } from "discourse/lib/ajax";
 import { popupAjaxError } from "discourse/lib/ajax-error";
-import DButton from "discourse/components/d-button";
+import DButton from "discourse/ui-kit/d-button";
 import { i18n as t } from "discourse-i18n";
 
 // One of the (at most) 4 slots a "profile_effect" item can have, matching
@@ -13,7 +13,8 @@ import { i18n as t } from "discourse-i18n";
 // independently, and reports changes up via @onChange.
 export default class UserCosmeticsLayerUpload extends Component {
   @tracked imageUploadId = this.args.layer?.image_upload_id ?? null;
-  @tracked imageUrl = this.args.layer?.raw_image_url || this.args.layer?.image_url || "";
+  @tracked
+  imageUrl = this.args.layer?.raw_image_url || this.args.layer?.image_url || "";
   @tracked uploading = false;
 
   get previewStyle() {
@@ -90,23 +91,23 @@ export default class UserCosmeticsLayerUpload extends Component {
             {{t "discourse_user_cosmetics.admin.fields.upload"}}
           {{/if}}
           <input
-            type="file"
             accept="image/png,image/gif,image/webp"
-            disabled={{this.uploading}}
-            {{on "change" this.uploadFile}}
             class="duc-hidden-file-input"
+            disabled={{this.uploading}}
+            type="file"
+            {{on "change" this.uploadFile}}
           />
         </label>
         {{#if this.imageUrl}}
-          <DButton @icon="xmark" @action={{this.clear}} class="btn-small" />
+          <DButton class="btn-small" @action={{this.clear}} @icon="xmark" />
         {{/if}}
       </div>
       <input
+        class="duc-admin-url-input"
+        placeholder={{t "discourse_user_cosmetics.admin.fields.or_paste_url"}}
         type="text"
         value={{this.imageUrl}}
         {{on "input" this.updateUrl}}
-        placeholder={{t "discourse_user_cosmetics.admin.fields.or_paste_url"}}
-        class="duc-admin-url-input"
       />
     </div>
   </template>

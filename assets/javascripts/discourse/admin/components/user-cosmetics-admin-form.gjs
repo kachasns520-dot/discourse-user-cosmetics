@@ -1,14 +1,14 @@
 import Component from "@glimmer/component";
 import { cached, tracked } from "@glimmer/tracking";
 import { fn } from "@ember/helper";
-import { action } from "@ember/object";
 import { on } from "@ember/modifier";
+import { action } from "@ember/object";
 import Form from "discourse/components/form";
 import { ajax } from "discourse/lib/ajax";
 import { popupAjaxError } from "discourse/lib/ajax-error";
 import DButton from "discourse/ui-kit/d-button";
 import { i18n as t } from "discourse-i18n";
-import UserCosmeticsLayerUpload from "./user-cosmetics-layer-upload";
+import UserCosmeticsLayerUpload from "./user-cosmetics-layer-upload.gjs";
 
 const LAYER_SLOTS = [
   { anchor: "full", stackOrder: "front", labelKey: "layer_full_front" },
@@ -25,7 +25,8 @@ const LAYER_SLOTS = [
 
 export default class UserCosmeticsAdminForm extends Component {
   @tracked imageUploadId = this.args.item.image_upload_id ?? null;
-  @tracked rawImageUrl =
+  @tracked
+  rawImageUrl =
     this.args.item.raw_image_url || this.args.item.image_url || "";
   @tracked gradientFrom = this.args.item.gradient_from ?? "";
   @tracked gradientTo = this.args.item.gradient_to ?? "";
@@ -35,23 +36,25 @@ export default class UserCosmeticsAdminForm extends Component {
 
   @tracked effectOverflowTop = this.args.item.effect_overflow_top ?? 300;
   @tracked effectOverflowBottom = this.args.item.effect_overflow_bottom ?? 140;
-  @tracked effectOverflowHorizontal =
+  @tracked
+  effectOverflowHorizontal =
     this.args.item.effect_overflow_horizontal ?? 60;
   @tracked effectSideOffsetTop = this.args.item.effect_side_offset_top ?? 0;
-  @tracked effectSideOffsetBottom =
+  @tracked
+  effectSideOffsetBottom =
     this.args.item.effect_side_offset_bottom ?? 0;
 
+  @tracked uploading = false;
+
+  @tracked errorMessage = null;
+  @tracked owners = [];
+  @tracked grantUsername = "";
   currentLayers = new Map(
     (this.args.item.layers ?? []).map((layer) => [
       `${layer.anchor}:${layer.stack_order}`,
       { ...layer },
     ])
   );
-
-  @tracked uploading = false;
-  @tracked errorMessage = null;
-  @tracked owners = [];
-  @tracked grantUsername = "";
 
   constructor() {
     super(...arguments);
@@ -68,21 +71,6 @@ export default class UserCosmeticsAdminForm extends Component {
       enabled: this.args.item.enabled ?? true,
       isDefault: this.args.item.is_default ?? false,
     };
-  }
-
-  async loadOwners() {
-    if (this.args.isNew || !this.args.item.id) {
-      return;
-    }
-
-    try {
-      const response = await ajax(
-        `/admin/plugins/user-cosmetics/items/${this.args.item.id}/owners.json`
-      );
-      this.owners = response.owners ?? [];
-    } catch {
-      // Owner loading is supplementary. The edit form remains usable if it fails.
-    }
   }
 
   get previewStyle() {
@@ -114,6 +102,21 @@ export default class UserCosmeticsAdminForm extends Component {
       initialLayer:
         this.currentLayers.get(`${slot.anchor}:${slot.stackOrder}`) ?? null,
     }));
+  }
+
+  async loadOwners() {
+    if (this.args.isNew || !this.args.item.id) {
+      return;
+    }
+
+    try {
+      const response = await ajax(
+        `/admin/plugins/user-cosmetics/items/${this.args.item.id}/owners.json`
+      );
+      this.owners = response.owners ?? [];
+    } catch {
+      // Owner loading is supplementary. The edit form remains usable if it fails.
+    }
   }
 
   @action
@@ -336,40 +339,40 @@ export default class UserCosmeticsAdminForm extends Component {
 
   <template>
     <Form
+      class="duc-admin-form"
       @data={{this.formData}}
       @onSubmit={{this.save}}
-      class="duc-admin-form"
       as |form|
     >
       <div class="duc-admin-form-preview" style={{this.previewStyle}}></div>
 
       <form.Field
+        @format="large"
         @name="name"
         @title={{t "discourse_user_cosmetics.admin.fields.name"}}
-        @format="large"
         @type="input"
         as |field|
       >
         <field.Control
+          data-duc-admin-field="name"
           placeholder={{t
             "discourse_user_cosmetics.admin.fields.name_placeholder"
           }}
-          data-duc-admin-field="name"
         />
       </form.Field>
 
       <form.Field
+        @format="large"
         @name="description"
         @title={{t "discourse_user_cosmetics.admin.fields.description"}}
-        @format="large"
         @type="input"
         as |field|
       >
         <field.Control
+          data-duc-admin-field="description"
           placeholder={{t
             "discourse_user_cosmetics.admin.fields.description_placeholder"
           }}
-          data-duc-admin-field="description"
         />
       </form.Field>
 
@@ -384,32 +387,32 @@ export default class UserCosmeticsAdminForm extends Component {
                 {{t "discourse_user_cosmetics.admin.fields.upload"}}
               {{/if}}
               <input
-                type="file"
                 accept="image/png,image/jpeg,image/gif,image/webp"
-                disabled={{this.uploading}}
-                {{on "change" this.uploadImage}}
                 class="duc-hidden-file-input"
+                disabled={{this.uploading}}
+                type="file"
+                {{on "change" this.uploadImage}}
               />
             </label>
             {{#if this.rawImageUrl}}
               <DButton
+                class="btn-small"
+                @action={{this.clearImage}}
                 @icon="xmark"
                 @translatedLabel={{t
                   "discourse_user_cosmetics.admin.fields.remove_image"
                 }}
-                @action={{this.clearImage}}
-                class="btn-small"
               />
             {{/if}}
           </div>
           <input
-            type="text"
-            value={{this.rawImageUrl}}
-            {{on "input" this.updateRawImageUrl}}
+            class="duc-admin-url-input"
             placeholder={{t
               "discourse_user_cosmetics.admin.fields.or_paste_url"
             }}
-            class="duc-admin-url-input"
+            type="text"
+            value={{this.rawImageUrl}}
+            {{on "input" this.updateRawImageUrl}}
           />
         </div>
 
@@ -457,10 +460,10 @@ export default class UserCosmeticsAdminForm extends Component {
             {{#each this.layerSlots as |slot|}}
               <UserCosmeticsLayerUpload
                 @anchor={{slot.anchor}}
-                @stackOrder={{slot.stackOrder}}
                 @label={{slot.label}}
                 @layer={{slot.initialLayer}}
                 @onChange={{this.onLayerChange}}
+                @stackOrder={{slot.stackOrder}}
               />
             {{/each}}
           </div>
@@ -472,8 +475,8 @@ export default class UserCosmeticsAdminForm extends Component {
                 "discourse_user_cosmetics.admin.fields.overflow_top"
               }}</span>
             <input
-              type="number"
               min="0"
+              type="number"
               value={{this.effectOverflowTop}}
               {{on "input" this.updateEffectOverflowTop}}
             />
@@ -483,8 +486,8 @@ export default class UserCosmeticsAdminForm extends Component {
                 "discourse_user_cosmetics.admin.fields.overflow_bottom"
               }}</span>
             <input
-              type="number"
               min="0"
+              type="number"
               value={{this.effectOverflowBottom}}
               {{on "input" this.updateEffectOverflowBottom}}
             />
@@ -494,8 +497,8 @@ export default class UserCosmeticsAdminForm extends Component {
                 "discourse_user_cosmetics.admin.fields.overflow_horizontal"
               }}</span>
             <input
-              type="number"
               min="0"
+              type="number"
               value={{this.effectOverflowHorizontal}}
               {{on "input" this.updateEffectOverflowHorizontal}}
             />
@@ -511,8 +514,8 @@ export default class UserCosmeticsAdminForm extends Component {
                 "discourse_user_cosmetics.admin.fields.side_offset_top"
               }}</span>
             <input
-              type="number"
               min="0"
+              type="number"
               value={{this.effectSideOffsetTop}}
               {{on "input" this.updateEffectSideOffsetTop}}
             />
@@ -522,8 +525,8 @@ export default class UserCosmeticsAdminForm extends Component {
                 "discourse_user_cosmetics.admin.fields.side_offset_bottom"
               }}</span>
             <input
-              type="number"
               min="0"
+              type="number"
               value={{this.effectSideOffsetBottom}}
               {{on "input" this.updateEffectSideOffsetBottom}}
             />
@@ -536,18 +539,18 @@ export default class UserCosmeticsAdminForm extends Component {
 
       <div class="duc-admin-field-row duc-admin-formkit-row">
         <form.Field
+          class="duc-admin-formkit-field"
+          @format="full"
           @name="rarityLabel"
           @title={{t "discourse_user_cosmetics.admin.fields.rarity_label"}}
-          @format="full"
           @type="input"
-          class="duc-admin-formkit-field"
           as |field|
         >
           <field.Control
+            data-duc-admin-field="rarity-label"
             placeholder={{t
               "discourse_user_cosmetics.admin.fields.rarity_label_placeholder"
             }}
-            data-duc-admin-field="rarity-label"
           />
         </form.Field>
 
@@ -563,11 +566,11 @@ export default class UserCosmeticsAdminForm extends Component {
         </label>
 
         <form.Field
+          class="duc-admin-formkit-field"
+          @format="full"
           @name="sortOrder"
           @title={{t "discourse_user_cosmetics.admin.fields.sort_order"}}
-          @format="full"
           @type="input-number"
-          class="duc-admin-formkit-field"
           as |field|
         >
           <field.Control data-duc-admin-field="sort-order" />
@@ -577,22 +580,22 @@ export default class UserCosmeticsAdminForm extends Component {
       <div class="duc-admin-form-options">
         <form.CheckboxGroup as |checkboxGroup|>
           <checkboxGroup.Field
+            class="duc-admin-checkbox"
+            @format="full"
             @name="enabled"
             @title={{t "discourse_user_cosmetics.admin.fields.enabled"}}
-            @format="full"
             @type="checkbox"
-            class="duc-admin-checkbox"
             as |field|
           >
             <field.Control data-duc-admin-field="enabled" />
           </checkboxGroup.Field>
 
           <checkboxGroup.Field
+            class="duc-admin-checkbox"
+            @format="full"
             @name="isDefault"
             @title={{t "discourse_user_cosmetics.admin.fields.is_default"}}
-            @format="full"
             @type="checkbox"
-            class="duc-admin-checkbox"
             as |field|
           >
             <field.Control data-duc-admin-field="is-default" />
@@ -609,8 +612,8 @@ export default class UserCosmeticsAdminForm extends Component {
           {{#each this.groupChoices as |group|}}
             <label class="duc-admin-checkbox">
               <input
-                type="checkbox"
                 checked={{group.checked}}
+                type="checkbox"
                 {{on "change" (fn this.toggleGroup group.id)}}
               />
               <span>{{group.name}}</span>
@@ -627,8 +630,8 @@ export default class UserCosmeticsAdminForm extends Component {
               <span class="duc-admin-owner-chip">
                 {{username}}
                 <button
-                  type="button"
                   title={{t "discourse_user_cosmetics.admin.owners.remove"}}
+                  type="button"
                   {{on "click" (fn this.revokeFromUser username)}}
                 >×</button>
               </span>
@@ -640,19 +643,19 @@ export default class UserCosmeticsAdminForm extends Component {
           </div>
           <div class="duc-admin-owners-add">
             <input
-              type="text"
-              value={{this.grantUsername}}
-              {{on "input" this.updateGrantUsername}}
               placeholder={{t
                 "discourse_user_cosmetics.admin.owners.add_placeholder"
               }}
+              type="text"
+              value={{this.grantUsername}}
+              {{on "input" this.updateGrantUsername}}
             />
             <DButton
+              class="btn-small"
+              @action={{this.grantToUser}}
               @translatedLabel={{t
                 "discourse_user_cosmetics.admin.owners.add"
               }}
-              @action={{this.grantToUser}}
-              class="btn-small"
             />
           </div>
         </div>
@@ -665,9 +668,9 @@ export default class UserCosmeticsAdminForm extends Component {
       <form.Actions class="duc-admin-form-actions">
         <form.Submit @label="discourse_user_cosmetics.admin.save" />
         <DButton
-          @translatedLabel={{t "discourse_user_cosmetics.admin.cancel"}}
-          @action={{this.cancel}}
           class="btn-default"
+          @action={{this.cancel}}
+          @translatedLabel={{t "discourse_user_cosmetics.admin.cancel"}}
         />
       </form.Actions>
     </Form>

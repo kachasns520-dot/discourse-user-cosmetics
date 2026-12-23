@@ -1,8 +1,8 @@
 import { module, test } from "qunit";
 import {
   MENTION_NAMEPLATE_CLASS_PREFIX,
-  POST_NAMEPLATE_CLASS_PREFIX,
   mentionNameplateClassTransformer,
+  POST_NAMEPLATE_CLASS_PREFIX,
   postNameplateClassTransformer,
 } from "discourse/plugins/discourse-user-cosmetics/discourse/lib/duc-nameplate-class";
 

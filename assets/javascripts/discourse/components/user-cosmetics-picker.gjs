@@ -1,8 +1,8 @@
 import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
 import { fn } from "@ember/helper";
-import { action } from "@ember/object";
 import { on } from "@ember/modifier";
+import { action } from "@ember/object";
 import { schedule } from "@ember/runloop";
 import { service } from "@ember/service";
 import { trustHTML } from "@ember/template";
@@ -11,8 +11,8 @@ import { popupAjaxError } from "discourse/lib/ajax-error";
 import DButton from "discourse/ui-kit/d-button";
 import dIcon from "discourse/ui-kit/helpers/d-icon";
 import { i18n } from "discourse-i18n";
-import { enabledCosmeticKinds } from "../lib/duc-cosmetic-kinds";
-import { refreshCosmeticsStylesheet } from "../lib/duc-current-user-presentation";
+import { enabledCosmeticKinds } from "../lib/duc-cosmetic-kinds.js";
+import { refreshCosmeticsStylesheet } from "../lib/duc-current-user-presentation.js";
 
 const HEX_COLOR_REGEX = /^#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3}(?:[0-9a-fA-F]{2})?)?$/;
 const STYLESHEET_KINDS = ["avatar_frame", "nameplate"];
@@ -50,70 +50,6 @@ export default class UserCosmeticsPicker extends Component {
 
   get activeTabId() {
     return this.activeKind ? `duc-cosmetics-tab-${this.activeKind}` : null;
-  }
-
-  @action
-  async load() {
-    this.loading = true;
-    this.errorMessage = null;
-
-    const kinds = this.kinds;
-
-    if (!kinds.length) {
-      this.items = {};
-      this.active = {};
-      this.loading = false;
-      return;
-    }
-
-    try {
-      const response = await ajax("/user-cosmetics/mine.json");
-      const decorated = {};
-
-      kinds.forEach((kind) => {
-        decorated[kind] = (response.items?.[kind] ?? []).map((item) =>
-          this.decorate(item)
-        );
-      });
-
-      this.items = decorated;
-      this.active = response.active ?? {};
-    } catch (e) {
-      this.errorMessage = i18n("discourse_user_cosmetics.picker.save_error");
-    } finally {
-      this.loading = false;
-    }
-  }
-
-  decorate(item) {
-    const groupNamesLabel =
-      item.group_names && item.group_names.length
-        ? item.group_names.join(", ")
-        : null;
-
-    return {
-      ...item,
-      previewStyle: this.previewStyleFor(item),
-      rarityStyle: safeColorStyle("color", item.rarity_color),
-      lockedTooltip: groupNamesLabel
-        ? i18n("discourse_user_cosmetics.picker.locked_group_tooltip", {
-            groups: groupNamesLabel,
-          })
-        : i18n("discourse_user_cosmetics.picker.locked_tooltip"),
-    };
-  }
-
-  previewStyleFor(item) {
-    const from = safeHexColor(item.gradient_from);
-    const to = safeHexColor(item.gradient_to);
-
-    if (from && to) {
-      return trustHTML(
-        `background-image: linear-gradient(135deg, ${from}, ${to});`
-      );
-    }
-
-    return null;
   }
 
   get tabs() {
@@ -171,6 +107,70 @@ export default class UserCosmeticsPicker extends Component {
     });
   }
 
+  @action
+  async load() {
+    this.loading = true;
+    this.errorMessage = null;
+
+    const kinds = this.kinds;
+
+    if (!kinds.length) {
+      this.items = {};
+      this.active = {};
+      this.loading = false;
+      return;
+    }
+
+    try {
+      const response = await ajax("/user-cosmetics/mine.json");
+      const decorated = {};
+
+      kinds.forEach((kind) => {
+        decorated[kind] = (response.items?.[kind] ?? []).map((item) =>
+          this.decorate(item)
+        );
+      });
+
+      this.items = decorated;
+      this.active = response.active ?? {};
+    } catch {
+      this.errorMessage = i18n("discourse_user_cosmetics.picker.save_error");
+    } finally {
+      this.loading = false;
+    }
+  }
+
+  decorate(item) {
+    const groupNamesLabel =
+      item.group_names && item.group_names.length
+        ? item.group_names.join(", ")
+        : null;
+
+    return {
+      ...item,
+      previewStyle: this.previewStyleFor(item),
+      rarityStyle: safeColorStyle("color", item.rarity_color),
+      lockedTooltip: groupNamesLabel
+        ? i18n("discourse_user_cosmetics.picker.locked_group_tooltip", {
+            groups: groupNamesLabel,
+          })
+        : i18n("discourse_user_cosmetics.picker.locked_tooltip"),
+    };
+  }
+
+  previewStyleFor(item) {
+    const from = safeHexColor(item.gradient_from);
+    const to = safeHexColor(item.gradient_to);
+
+    if (from && to) {
+      return trustHTML(
+        `background-image: linear-gradient(135deg, ${from}, ${to});`
+      );
+    }
+
+    return null;
+  }
+
   applySelectionResponse(response, kind) {
     const cosmetics = response?.cosmetics;
     if (!cosmetics || !this.currentUser) {
@@ -225,7 +225,7 @@ export default class UserCosmeticsPicker extends Component {
 
     event.preventDefault();
 
-    let targetIndex = currentIndex;
+    let targetIndex;
     if (event.key === "Home") {
       targetIndex = 0;
     } else if (event.key === "End") {
@@ -306,20 +306,20 @@ export default class UserCosmeticsPicker extends Component {
 
       {{#if this.activeKind}}
         <div
+          aria-label={{i18n "discourse_user_cosmetics.preferences.title"}}
+          aria-orientation="horizontal"
           class="duc-cosmetics-tabs"
           role="tablist"
-          aria-orientation="horizontal"
-          aria-label={{i18n "discourse_user_cosmetics.preferences.title"}}
         >
           {{#each this.tabs as |tab|}}
             <button
+              aria-controls={{TAB_PANEL_ID}}
+              aria-selected={{if tab.active "true" "false"}}
+              class="duc-cosmetics-tab {{if tab.active 'active'}}"
               id={{tab.id}}
-              type="button"
               role="tab"
               tabindex={{tab.tabIndex}}
-              aria-selected={{if tab.active "true" "false"}}
-              aria-controls={{TAB_PANEL_ID}}
-              class="duc-cosmetics-tab {{if tab.active 'active'}}"
+              type="button"
               {{on "click" (fn this.setKind tab.kind)}}
               {{on "keydown" (fn this.handleTabKeyDown tab.kind)}}
             >
@@ -330,16 +330,16 @@ export default class UserCosmeticsPicker extends Component {
       {{/if}}
 
       <div
-        id={{TAB_PANEL_ID}}
-        class="duc-cosmetics-page__body"
-        role={{if this.activeKind "tabpanel"}}
-        aria-labelledby={{this.activeTabId}}
         aria-busy={{if this.loading "true" "false"}}
+        aria-labelledby={{this.activeTabId}}
+        class="duc-cosmetics-page__body"
+        id={{TAB_PANEL_ID}}
+        role={{if this.activeKind "tabpanel"}}
         tabindex={{if this.activeKind "0"}}
       >
         {{#if this.loading}}
           <div class="duc-cosmetics-state" role="status">
-            <div class="spinner" aria-hidden="true"></div>
+            <div aria-hidden="true" class="spinner"></div>
             <span class="sr-only">{{i18n "loading"}}</span>
           </div>
         {{else if this.errorMessage}}
@@ -349,12 +349,12 @@ export default class UserCosmeticsPicker extends Component {
           >
             <p>{{this.errorMessage}}</p>
             <DButton
-              @icon="rotate"
+              class="btn-default"
               @action={{this.load}}
+              @icon="rotate"
               @translatedLabel={{i18n
                 "discourse_user_cosmetics.picker.retry"
               }}
-              class="btn-default"
             />
           </div>
         {{else if this.activeKind}}
@@ -366,12 +366,12 @@ export default class UserCosmeticsPicker extends Component {
 
             {{#if this.hasActiveSelection}}
               <DButton
+                class="btn-default btn-small"
+                @action={{this.unequip}}
                 @icon="xmark"
                 @translatedLabel={{i18n
                   "discourse_user_cosmetics.picker.remove"
                 }}
-                @action={{this.unequip}}
-                class="btn-default btn-small"
               />
             {{/if}}
           </div>
@@ -391,9 +391,9 @@ export default class UserCosmeticsPicker extends Component {
                   >
                     {{#if item.image_url}}
                       <img
+                        alt=""
                         class="duc-cosmetics-item__preview-image"
                         src={{item.image_url}}
-                        alt=""
                       />
                     {{/if}}
 
@@ -408,8 +408,8 @@ export default class UserCosmeticsPicker extends Component {
 
                     {{#if item.isActive}}
                       <span
-                        class="duc-cosmetics-item__check"
                         aria-hidden="true"
+                        class="duc-cosmetics-item__check"
                       >
                         {{dIcon "check"}}
                       </span>
@@ -438,14 +438,14 @@ export default class UserCosmeticsPicker extends Component {
                   <div class="duc-cosmetics-item__actions">
                     {{#if item.owned}}
                       <DButton
-                        @translatedLabel={{item.actionLabel}}
-                        @disabled={{item.isActive}}
-                        @action={{fn this.equip item}}
                         class={{if
                           item.isActive
                           "btn-primary btn-small"
                           "btn-default btn-small"
                         }}
+                        @action={{fn this.equip item}}
+                        @disabled={{item.isActive}}
+                        @translatedLabel={{item.actionLabel}}
                       />
                     {{else}}
                       <span

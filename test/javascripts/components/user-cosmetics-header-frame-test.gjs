@@ -22,7 +22,7 @@ module("Component | UserCosmeticsHeaderFrame", function (hooks) {
   test("decorates the current Discourse user-dropdown host without a global style tag", async function (assert) {
     await render(
       <template>
-        <li id="current-user" class="header-dropdown-toggle current-user">
+        <li class="header-dropdown-toggle current-user" id="current-user">
           <button id="toggle-current-user" type="button">Avatar</button>
           <UserCosmeticsHeaderFrame />
         </li>
@@ -46,7 +46,7 @@ module("Component | UserCosmeticsHeaderFrame", function (hooks) {
   test("cleans the host when the reactive current-user frame is removed", async function (assert) {
     await render(
       <template>
-        <li id="current-user" class="header-dropdown-toggle current-user">
+        <li class="header-dropdown-toggle current-user" id="current-user">
           <UserCosmeticsHeaderFrame />
         </li>
       </template>
@@ -78,7 +78,7 @@ module("Component | UserCosmeticsHeaderFrame", function (hooks) {
 
     await render(
       <template>
-        <li id="current-user" class="header-dropdown-toggle current-user">
+        <li class="header-dropdown-toggle current-user" id="current-user">
           <UserCosmeticsHeaderFrame />
         </li>
       </template>

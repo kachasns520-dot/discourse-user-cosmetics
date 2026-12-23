@@ -1,7 +1,6 @@
 @use "lib/container";
 
 // Profile showcase + editor. Theme colors intentionally inherit from Discourse.
-
 .duc-profile-showcase {
   container-name: duc-profile-showcase;
   container-type: inline-size;

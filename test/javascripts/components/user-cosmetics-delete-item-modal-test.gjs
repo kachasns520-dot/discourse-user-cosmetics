@@ -19,9 +19,9 @@ module("Component | UserCosmeticsDeleteItemModal", function (hooks) {
     await render(
       <template>
         <UserCosmeticsDeleteItemModal
-          @model={{this.model}}
           @closeModal={{this.closeModal}}
           @inline={{true}}
+          @model={{this.model}}
         />
       </template>
     );

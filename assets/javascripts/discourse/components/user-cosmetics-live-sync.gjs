@@ -7,7 +7,7 @@ import {
   cosmeticsUsername,
   fetchLatestCosmetics,
   matchesCosmeticsChange,
-} from "../lib/duc-live-cosmetics";
+} from "../lib/duc-live-cosmetics.js";
 
 export default class UserCosmeticsLiveSync extends Component {
   @service appEvents;

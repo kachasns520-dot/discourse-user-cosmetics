@@ -1,7 +1,7 @@
 import { apiInitializer } from "discourse/lib/api";
-import UserCosmeticsShowcase from "../components/user-cosmetics-showcase";
+import UserCosmeticsShowcase from "../components/user-cosmetics-showcase.gjs";
 
-export default apiInitializer("1.8.0", (api) => {
+export default apiInitializer((api) => {
   if (typeof api.renderInOutlet !== "function") {
     return;
   }

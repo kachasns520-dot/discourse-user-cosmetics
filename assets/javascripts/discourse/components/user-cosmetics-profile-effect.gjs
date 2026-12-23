@@ -1,7 +1,7 @@
 import Component from "@glimmer/component";
 import { get } from "@ember/object";
 import { modifier } from "ember-modifier";
-import { prefersReducedMotion } from "../lib/duc-motion";
+import { prefersReducedMotion } from "../lib/duc-motion.js";
 
 const CARD_SELECTOR = "#user-card, .user-card";
 const HOST_CLASS = "duc-profile-effect-host";
@@ -46,9 +46,9 @@ const attachProfileEffect = modifier((element, [effect]) => {
   parent.insertBefore(backPortal, card);
   parent.insertBefore(frontPortal, card.nextSibling);
 
-  const images = effect.layers
+  effect.layers
     .filter((layer) => layer && layer.image_url)
-    .map((layer) => {
+    .forEach((layer) => {
       const img = document.createElement("img");
       img.src = layer.image_url;
       img.alt = "";
@@ -80,8 +80,6 @@ const attachProfileEffect = modifier((element, [effect]) => {
       } else {
         backPortal.appendChild(img);
       }
-
-      return img;
     });
 
   function layout() {

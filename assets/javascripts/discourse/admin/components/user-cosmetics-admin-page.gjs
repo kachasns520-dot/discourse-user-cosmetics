@@ -1,13 +1,13 @@
 import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
 import { fn } from "@ember/helper";
+import { on } from "@ember/modifier";
 import { action } from "@ember/object";
 import { service } from "@ember/service";
-import { on } from "@ember/modifier";
 import DButton from "discourse/ui-kit/d-button";
 import { i18n } from "discourse-i18n";
-import UserCosmeticsAdminForm from "./user-cosmetics-admin-form";
-import UserCosmeticsDeleteItemModal from "./modal/user-cosmetics-delete-item";
+import UserCosmeticsDeleteItemModal from "./modal/user-cosmetics-delete-item.gjs";
+import UserCosmeticsAdminForm from "./user-cosmetics-admin-form.gjs";
 
 const KINDS = [
   "avatar_frame",
@@ -19,15 +19,28 @@ const KINDS = [
 export default class UserCosmeticsAdminPage extends Component {
   @service modal;
 
-  kinds = KINDS;
-
   @tracked items = (this.args.model?.items ?? []).map((item) =>
     this.decorateItem(item)
   );
+
   @tracked groups = this.args.model?.groups ?? [];
   @tracked activeKind = KINDS[0];
   @tracked editingItem = null;
   @tracked isNew = false;
+  kinds = KINDS;
+
+  get tabs() {
+    return this.kinds.map((kind) => ({
+      kind,
+      label: i18n(`discourse_user_cosmetics.kinds.${kind}`),
+      count: this.items.filter((item) => item.kind === kind).length,
+      active: kind === this.activeKind,
+    }));
+  }
+
+  get visibleItems() {
+    return this.items.filter((item) => item.kind === this.activeKind);
+  }
 
   decorateItem(item) {
     return {
@@ -54,19 +67,6 @@ export default class UserCosmeticsAdminPage extends Component {
       return `background-image: url("${layerImage}");`;
     }
     return "";
-  }
-
-  get tabs() {
-    return this.kinds.map((kind) => ({
-      kind,
-      label: i18n(`discourse_user_cosmetics.kinds.${kind}`),
-      count: this.items.filter((item) => item.kind === kind).length,
-      active: kind === this.activeKind,
-    }));
-  }
-
-  get visibleItems() {
-    return this.items.filter((item) => item.kind === this.activeKind);
   }
 
   @action
@@ -170,10 +170,10 @@ export default class UserCosmeticsAdminPage extends Component {
         </div>
 
         <DButton
+          class="btn-primary duc-admin-new-item"
+          @action={{this.startNew}}
           @icon="plus"
           @translatedLabel={{i18n "discourse_user_cosmetics.admin.new_item"}}
-          @action={{this.startNew}}
-          class="btn-primary duc-admin-new-item"
         />
       </div>
 
@@ -181,18 +181,18 @@ export default class UserCosmeticsAdminPage extends Component {
         <nav aria-label={{i18n "discourse_user_cosmetics.admin.title"}}>
           <ul class="nav nav-pills duc-admin-kind-nav" role="tablist">
             {{#each this.tabs as |tab|}}
-              <li>
+              <li role="presentation">
                 <button
-                  type="button"
-                  role="tab"
                   aria-selected={{if tab.active "true" "false"}}
                   class={{if tab.active "active"}}
+                  role="tab"
+                  type="button"
                   {{on "click" (fn this.setKind tab.kind)}}
                 >
                   <span class="duc-admin-kind-label">{{tab.label}}</span>
                   <span
-                    class="duc-admin-kind-count"
                     aria-hidden="true"
+                    class="duc-admin-kind-count"
                   >{{tab.count}}</span>
                 </button>
               </li>
@@ -203,9 +203,9 @@ export default class UserCosmeticsAdminPage extends Component {
 
       {{#if this.editingItem}}
         <UserCosmeticsAdminForm
-          @item={{this.editingItem}}
           @groups={{this.groups}}
           @isNew={{this.isNew}}
+          @item={{this.editingItem}}
           @onCancel={{this.cancelEdit}}
           @onSaved={{this.afterSave}}
         />
@@ -230,10 +230,10 @@ export default class UserCosmeticsAdminPage extends Component {
               {{#each this.visibleItems as |item|}}
                 <tr>
                   <td
+                    class="duc-admin-preview-cell"
                     data-label={{i18n
                       "discourse_user_cosmetics.admin.table.preview"
                     }}
-                    class="duc-admin-preview-cell"
                   >
                     <div
                       class="duc-admin-preview-swatch"
@@ -241,10 +241,10 @@ export default class UserCosmeticsAdminPage extends Component {
                     ></div>
                   </td>
                   <td
+                    class="duc-admin-name-cell"
                     data-label={{i18n
                       "discourse_user_cosmetics.admin.table.name"
                     }}
-                    class="duc-admin-name-cell"
                   >
                     <div class="duc-admin-name-copy">
                       <div class="duc-admin-name-line">
@@ -296,27 +296,27 @@ export default class UserCosmeticsAdminPage extends Component {
                     </span>
                   </td>
                   <td
+                    class="duc-admin-row-actions"
                     data-label={{i18n
                       "discourse_user_cosmetics.admin.table.actions"
                     }}
-                    class="duc-admin-row-actions"
                   >
                     <div class="duc-admin-row-action-buttons">
                       <DButton
+                        class="btn-small duc-admin-edit-item"
+                        @action={{fn this.startEdit item}}
                         @icon="pencil"
                         @translatedLabel={{i18n
                           "discourse_user_cosmetics.admin.edit_item"
                         }}
-                        @action={{fn this.startEdit item}}
-                        class="btn-small duc-admin-edit-item"
                       />
                       <DButton
+                        class="btn-small btn-danger duc-admin-delete-item"
+                        @action={{fn this.deleteItem item}}
                         @icon="trash-can"
                         @translatedLabel={{i18n
                           "discourse_user_cosmetics.admin.delete"
                         }}
-                        @action={{fn this.deleteItem item}}
-                        class="btn-small btn-danger duc-admin-delete-item"
                       />
                     </div>
                   </td>

@@ -25,8 +25,8 @@ export default class UserCosmeticsShowcase extends Component {
   <template>
     {{#if this.showcase.length}}
       <section
-        class="duc-profile-showcase"
         aria-label={{i18n "discourse_user_cosmetics.showcase.profile_title"}}
+        class="duc-profile-showcase"
       >
         <header class="duc-profile-showcase__header">
           <div>
@@ -44,11 +44,11 @@ export default class UserCosmeticsShowcase extends Component {
             >
               <div class="duc-profile-showcase__preview">
                 {{#if item.image_url}}
-                  <img src={{item.image_url}} alt="" loading="lazy" />
+                  <img alt="" loading="lazy" src={{item.image_url}} />
                 {{else}}
                   <span
-                    class="duc-profile-showcase__placeholder"
                     aria-hidden="true"
+                    class="duc-profile-showcase__placeholder"
                   ></span>
                 {{/if}}
               </div>

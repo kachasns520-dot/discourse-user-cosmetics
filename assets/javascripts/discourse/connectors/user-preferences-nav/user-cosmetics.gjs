@@ -2,7 +2,7 @@ import Component from "@glimmer/component";
 import { LinkTo } from "@ember/routing";
 import dIcon from "discourse/ui-kit/helpers/d-icon";
 import { i18n } from "discourse-i18n";
-import { hasEnabledCosmetics } from "../../lib/duc-cosmetic-kinds";
+import { hasEnabledCosmetics } from "../../lib/duc-cosmetic-kinds.js";
 
 export default class UserCosmeticsPreferencesNav extends Component {
   static shouldRender(_args, { siteSettings }) {

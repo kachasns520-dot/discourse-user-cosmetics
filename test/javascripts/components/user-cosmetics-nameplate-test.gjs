@@ -60,7 +60,7 @@ module("Component | UserCosmeticsNameplate", function (hooks) {
 
     await render(
       <template>
-        <section id="user-card" class="user-card">
+        <section class="user-card" id="user-card">
           <div class="names">
             <span class="name-username-wrapper">alice</span>
           </div>

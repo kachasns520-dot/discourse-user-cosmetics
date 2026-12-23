@@ -1,31 +1,31 @@
 import { apiInitializer } from "discourse/lib/api";
-import UserCosmeticsNameplate from "../components/user-cosmetics-nameplate";
-import UserCosmeticsCardDecoration from "../components/user-cosmetics-card-decoration";
-import UserCosmeticsCardMessage from "../components/user-cosmetics-card-message";
-import UserCosmeticsHeaderFrame from "../components/user-cosmetics-header-frame";
-import UserCosmeticsLiveSync from "../components/user-cosmetics-live-sync";
-import UserCosmeticsProfileEffect from "../components/user-cosmetics-profile-effect";
-import UserCosmeticsSurfaceAvatarFrame from "../components/user-cosmetics-surface-avatar-frame";
+import UserCosmeticsCardDecoration from "../components/user-cosmetics-card-decoration.gjs";
+import UserCosmeticsCardMessage from "../components/user-cosmetics-card-message.gjs";
+import UserCosmeticsHeaderFrame from "../components/user-cosmetics-header-frame.gjs";
+import UserCosmeticsLiveSync from "../components/user-cosmetics-live-sync.gjs";
+import UserCosmeticsNameplate from "../components/user-cosmetics-nameplate.gjs";
+import UserCosmeticsProfileEffect from "../components/user-cosmetics-profile-effect.gjs";
+import UserCosmeticsSurfaceAvatarFrame from "../components/user-cosmetics-surface-avatar-frame.gjs";
 import {
   FRAMES_CSS_LINK_ID,
   refreshCosmeticsStylesheet,
-} from "../lib/duc-current-user-presentation";
+} from "../lib/duc-current-user-presentation.js";
 import {
   COSMETICS_CHANGE_CHANNEL,
   COSMETICS_CHANGE_EVENT,
-  CSS_BACKED_COSMETIC_KINDS,
   cosmeticsUsername,
+  CSS_BACKED_COSMETIC_KINDS,
   fetchLatestCosmetics,
   matchesCosmeticsChange,
-} from "../lib/duc-live-cosmetics";
+} from "../lib/duc-live-cosmetics.js";
 import {
   mentionNameplateClassTransformer,
   postNameplateClassTransformer,
-} from "../lib/duc-nameplate-class";
-import { postAvatarFrameClassTransformer } from "../lib/duc-post-avatar-frame";
-import { installCosmeticsResumeSync } from "../lib/duc-resume-sync";
+} from "../lib/duc-nameplate-class.js";
+import { postAvatarFrameClassTransformer } from "../lib/duc-post-avatar-frame.js";
+import { installCosmeticsResumeSync } from "../lib/duc-resume-sync.js";
 
-export default apiInitializer("1.8.0", (api) => {
+export default apiInitializer((api) => {
   const appEvents = api.container.lookup("service:app-events");
   const messageBus = api.container.lookup("service:message-bus");
 

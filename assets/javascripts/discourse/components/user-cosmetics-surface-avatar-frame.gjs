@@ -84,8 +84,8 @@ export default class UserCosmeticsSurfaceAvatarFrame extends Component {
   <template>
     {{#if this.frame.image_url}}
       <span
-        class="duc-surface-avatar-frame-anchor"
         aria-hidden="true"
+        class="duc-surface-avatar-frame-anchor"
         {{attachSurfaceFrame this.frame.image_url this.overhangPercent}}
       ></span>
     {{/if}}

@@ -1,10 +1,10 @@
 import { set } from "@ember/object";
-import { refreshCosmeticsStylesheet } from "./duc-current-user-presentation";
+import { refreshCosmeticsStylesheet } from "./duc-current-user-presentation.js";
 import {
   COSMETICS_CHANGE_EVENT,
   cosmeticsUsername,
   fetchLatestCosmetics,
-} from "./duc-live-cosmetics";
+} from "./duc-live-cosmetics.js";
 
 const RESUME_EVENT_KIND = "resume";
 const MIN_RESUME_SYNC_INTERVAL_MS = 1000;

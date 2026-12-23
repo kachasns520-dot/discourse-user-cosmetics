@@ -3,7 +3,6 @@
 // Native Discourse admin navigation and responsive cosmetics management UI.
 // This stylesheet loads after the shared cosmetics stylesheet, so admin-only
 // refinements can stay isolated from public profile/card presentation styles.
-
 .duc-admin-page {
   box-sizing: border-box;
   width: 100%;
@@ -655,7 +654,7 @@
 
 // Content-fit micro breakpoint: below this width the card metadata itself no
 // longer fits two readable columns, independently of Discourse's main layout.
-@media (max-width: 460px) {
+@media (width <= 460px) {
   .duc-admin-table td {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.25rem;

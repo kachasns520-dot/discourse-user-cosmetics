@@ -44,21 +44,21 @@ export default class UserCosmeticsDeleteItemModal extends Component {
 
   <template>
     <DModal
+      class="duc-delete-item-modal"
       @closeModal={{@closeModal}}
       @inline={{@inline}}
       @title={{i18n "discourse_user_cosmetics.admin.delete"}}
-      class="duc-delete-item-modal"
     >
       <:body>
         <p class="duc-delete-item-modal__message">{{this.message}}</p>
       </:body>
       <:footer>
         <DButton
-          @icon="trash-can"
-          @translatedLabel={{i18n "discourse_user_cosmetics.admin.delete"}}
-          @action={{this.deleteItem}}
-          @isLoading={{this.deleting}}
           class="btn-danger duc-delete-item-modal__confirm"
+          @action={{this.deleteItem}}
+          @icon="trash-can"
+          @isLoading={{this.deleting}}
+          @translatedLabel={{i18n "discourse_user_cosmetics.admin.delete"}}
         />
         {{#unless this.deleting}}
           <DModalCancel @close={{@closeModal}} />

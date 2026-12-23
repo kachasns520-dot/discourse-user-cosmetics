@@ -77,8 +77,8 @@ export default class UserCosmeticsHeaderFrame extends Component {
   <template>
     {{#if this.frame.image_url}}
       <span
-        class="duc-current-user-frame-anchor"
         aria-hidden="true"
+        class="duc-current-user-frame-anchor"
         {{attachHeaderFrame this.frame.image_url this.overhangPercent}}
       ></span>
     {{/if}}

@@ -1,6 +1,4 @@
-import RouteTemplate from "ember-route-template";
-import UserCosmeticsAdminPage from "../../components/user-cosmetics-admin-page";
 
-export default RouteTemplate(
-  <template><UserCosmeticsAdminPage @model={{@model}} /></template>
-);
+import UserCosmeticsAdminPage from "../../components/user-cosmetics-admin-page.gjs";
+
+export default <template><UserCosmeticsAdminPage @model={{@model}} /></template>;

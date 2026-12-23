@@ -1,8 +1,8 @@
 import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
 import { fn } from "@ember/helper";
-import { action } from "@ember/object";
 import { on } from "@ember/modifier";
+import { action } from "@ember/object";
 import { ajax } from "discourse/lib/ajax";
 import { popupAjaxError } from "discourse/lib/ajax-error";
 import DButton from "discourse/ui-kit/d-button";
@@ -160,7 +160,7 @@ export default class UserCosmeticsShowcaseEditor extends Component {
   }
 
   <template>
-    <section class="duc-showcase-editor" aria-busy={{if this.loading "true" "false"}}>
+    <section aria-busy={{if this.loading "true" "false"}} class="duc-showcase-editor">
       <header class="duc-showcase-editor__header">
         <div>
           <h3>{{i18n "discourse_user_cosmetics.showcase.editor_title"}}</h3>
@@ -171,7 +171,7 @@ export default class UserCosmeticsShowcaseEditor extends Component {
 
       {{#if this.loading}}
         <div class="duc-showcase-editor__loading" role="status">
-          <div class="spinner" aria-hidden="true"></div>
+          <div aria-hidden="true" class="spinner"></div>
           <span class="sr-only">{{i18n "loading"}}</span>
         </div>
       {{else}}
@@ -185,34 +185,34 @@ export default class UserCosmeticsShowcaseEditor extends Component {
                   <span class="duc-showcase-editor__position">{{item.position}}</span>
                   <div class="duc-showcase-editor__preview">
                     {{#if item.image_url}}
-                      <img src={{item.image_url}} alt="" />
+                      <img alt="" src={{item.image_url}} />
                     {{/if}}
                   </div>
                   <strong title={{item.name}}>{{item.name}}</strong>
 
                   <div class="duc-showcase-editor__item-actions">
                     <DButton
-                      @icon="chevron-left"
-                      @translatedTitle={{i18n "discourse_user_cosmetics.showcase.move_previous"}}
-                      @translatedAriaLabel={{i18n "discourse_user_cosmetics.showcase.move_previous"}}
-                      @disabled={{item.movePreviousDisabled}}
+                      class="btn-flat btn-small"
                       @action={{fn this.move item.id -1}}
-                      class="btn-flat btn-small"
+                      @disabled={{item.movePreviousDisabled}}
+                      @icon="chevron-left"
+                      @translatedAriaLabel={{i18n "discourse_user_cosmetics.showcase.move_previous"}}
+                      @translatedTitle={{i18n "discourse_user_cosmetics.showcase.move_previous"}}
                     />
                     <DButton
-                      @icon="chevron-right"
-                      @translatedTitle={{i18n "discourse_user_cosmetics.showcase.move_next"}}
-                      @translatedAriaLabel={{i18n "discourse_user_cosmetics.showcase.move_next"}}
-                      @disabled={{item.moveNextDisabled}}
+                      class="btn-flat btn-small"
                       @action={{fn this.move item.id 1}}
-                      class="btn-flat btn-small"
+                      @disabled={{item.moveNextDisabled}}
+                      @icon="chevron-right"
+                      @translatedAriaLabel={{i18n "discourse_user_cosmetics.showcase.move_next"}}
+                      @translatedTitle={{i18n "discourse_user_cosmetics.showcase.move_next"}}
                     />
                     <DButton
-                      @icon="xmark"
-                      @translatedTitle={{i18n "discourse_user_cosmetics.showcase.remove"}}
-                      @translatedAriaLabel={{i18n "discourse_user_cosmetics.showcase.remove"}}
-                      @action={{fn this.remove item.id}}
                       class="btn-flat btn-small"
+                      @action={{fn this.remove item.id}}
+                      @icon="xmark"
+                      @translatedAriaLabel={{i18n "discourse_user_cosmetics.showcase.remove"}}
+                      @translatedTitle={{i18n "discourse_user_cosmetics.showcase.remove"}}
                     />
                   </div>
                 </article>
@@ -235,14 +235,14 @@ export default class UserCosmeticsShowcaseEditor extends Component {
             <div class="duc-showcase-editor__available-grid">
               {{#each this.availableItems as |item|}}
                 <button
-                  type="button"
                   class="duc-showcase-editor__available-item"
                   disabled={{this.atLimit}}
+                  type="button"
                   {{on "click" (fn this.add item.id)}}
                 >
                   <span class="duc-showcase-editor__preview">
                     {{#if item.image_url}}
-                      <img src={{item.image_url}} alt="" />
+                      <img alt="" src={{item.image_url}} />
                     {{/if}}
                   </span>
                   <span class="duc-showcase-editor__available-meta">
@@ -260,11 +260,11 @@ export default class UserCosmeticsShowcaseEditor extends Component {
 
         <div class="duc-showcase-editor__footer">
           <DButton
+            class="btn-primary"
             @action={{this.save}}
             @disabled={{this.saveDisabled}}
             @isLoading={{this.saving}}
             @translatedLabel={{i18n "discourse_user_cosmetics.showcase.save"}}
-            class="btn-primary"
           />
           {{#unless this.dirty}}
             <span>{{i18n "discourse_user_cosmetics.showcase.saved"}}</span>

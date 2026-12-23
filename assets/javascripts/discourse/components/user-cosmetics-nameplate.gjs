@@ -79,8 +79,8 @@ export default class UserCosmeticsNameplate extends Component {
   <template>
     {{#if this.nameplate}}
       <span
-        class="duc-nameplate-anchor"
         aria-hidden="true"
+        class="duc-nameplate-anchor"
         {{attachNameplate this.nameplate}}
       ></span>
     {{/if}}
