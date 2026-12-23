@@ -1,5 +1,6 @@
 import Component from "@glimmer/component";
 import { set } from "@ember/object";
+import { next } from "@ember/runloop";
 import { service } from "@ember/service";
 import {
   COSMETICS_CHANGE_EVENT,
@@ -19,7 +20,14 @@ export default class UserCosmeticsLiveSync extends Component {
       this,
       this.refreshVisibleUserCosmetics
     );
-    this.reconcileVisibleCurrentUser();
+    // PATCHED (loop): 不能在构造里改 user.cosmetics。
+    // 构造函数运行在渲染过程中，此时卡片正在读 user.cosmetics（装扮装饰组件），
+    // 同一次渲染里「先读后写」会让 Ember 抛
+    // "You attempted to update ... which it had already been used previously
+    //  in the same computation"，整个卡片渲染中断：
+    // 卡片画出来了，但 didInsertElement 没跑完 → 点击外部关闭的监听器没挂上，
+    // 表现就是「资料卡打开后关不掉」。
+    next(() => this.reconcileVisibleCurrentUser());
   }
 
   willDestroy() {

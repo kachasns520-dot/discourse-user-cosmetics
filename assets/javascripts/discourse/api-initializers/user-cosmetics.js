@@ -107,7 +107,7 @@ export default apiInitializer("1.8.0", (api) => {
       UserCosmeticsSurfaceAvatarFrame
     );
     api.renderInOutlet("user-card-metadata", UserCosmeticsLiveSync);
-    api.renderInOutlet("user-profile-primary", UserCosmeticsLiveSync);
+    // PATCHED (loop):     api.renderInOutlet("user-profile-primary", UserCosmeticsLiveSync);
     api.renderInOutlet("user-card-post-names", UserCosmeticsNameplate);
     api.renderInOutlet("user-profile-primary", UserCosmeticsNameplate);
     api.renderInOutlet("user-card-metadata", UserCosmeticsCardDecoration);
