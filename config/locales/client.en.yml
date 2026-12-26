@@ -1,5 +1,14 @@
 en:
   js:
+    site_settings:
+      humanized_names:
+        discourse_user_cosmetics_enabled: Discourse user cosmetics enabled
+        discourse_user_cosmetics_avatar_frames_enabled: Discourse user cosmetics avatar frames enabled
+        discourse_user_cosmetics_nameplates_enabled: Discourse user cosmetics nameplates enabled
+        discourse_user_cosmetics_card_decorations_enabled: Discourse user cosmetics card decorations enabled
+        discourse_user_cosmetics_profile_effects_enabled: Discourse user cosmetics profile effects enabled
+        discourse_user_cosmetics_frame_overhang_percent: Discourse user cosmetics frame overhang percent
+        discourse_user_cosmetics_max_image_kb: Discourse user cosmetics max image KB
     discourse_user_cosmetics:
       title: "User Cosmetics"
 

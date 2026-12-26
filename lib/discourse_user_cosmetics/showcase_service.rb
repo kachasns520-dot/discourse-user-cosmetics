@@ -43,14 +43,23 @@ module ::DiscourseUserCosmetics
       end
 
       def serialize_for(user:)
-        items_for(user: user).map do |item|
-          presentation = DiscourseUserCosmetics::Presenter.serialize_item(item)
-          presentation.merge(
-            kind: item.kind,
-            rarity_label: item.rarity_label,
-            rarity_color: item.rarity_color,
-          )
+        return [] unless user
+
+        Discourse.cache.fetch(serialize_cache_key(user), expires_in: 1.hour) do
+          items_for(user: user).map do |item|
+            presentation = DiscourseUserCosmetics::Presenter.serialize_item(item)
+            presentation.merge(
+              kind: item.kind,
+              rarity_label: item.rarity_label,
+              rarity_color: item.rarity_color,
+            )
+          end
         end
+      end
+
+      def serialize_cache_key(user)
+        presenter = DiscourseUserCosmetics::Presenter
+        "#{presenter::CACHE_NAMESPACE}/showcase/#{presenter.cache_version}/#{presenter.user_cache_version(user.id)}/#{presenter.feature_gate_signature}/#{user.id}"
       end
 
       def replace!(user:, item_ids:)
@@ -67,6 +76,7 @@ module ::DiscourseUserCosmetics
           field.save!
         end
 
+        DiscourseUserCosmetics::Presenter.bump_user_version!(user.id)
         serialize_for(user: user)
       end
 

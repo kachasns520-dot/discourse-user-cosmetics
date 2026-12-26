@@ -1,3 +1,4 @@
+import { tracked } from "@glimmer/tracking";
 import { render, settled } from "@ember/test-helpers";
 import { module, test } from "qunit";
 import { setupRenderingTest } from "discourse/tests/helpers/component-test";
@@ -17,7 +18,7 @@ module("Component | UserCosmeticsSurfaceAvatarFrame", function (hooks) {
       },
     };
     this.outletArgs = { user: this.user };
-    this.showFrame = true;
+    this.showFrame = tracked(true);
   });
 
   test("decorates the Discourse user-card avatar host through outlet args", async function (assert) {
@@ -63,14 +64,14 @@ module("Component | UserCosmeticsSurfaceAvatarFrame", function (hooks) {
     await render(
       <template>
         <div class="user-card-avatar">
-          {{#if this.showFrame}}
+          {{#if this.showFrame.value}}
             <UserCosmeticsSurfaceAvatarFrame @outletArgs={{this.outletArgs}} />
           {{/if}}
         </div>
       </template>
     );
 
-    this.set("showFrame", false);
+    this.showFrame.value = false;
     await settled();
 
     const host = document.querySelector(".user-card-avatar");

@@ -1,8 +1,7 @@
 import Component from "@glimmer/component";
 import { cached, tracked } from "@glimmer/tracking";
-import { fn } from "@ember/helper";
-import { on } from "@ember/modifier";
 import { action } from "@ember/object";
+import { trustHTML } from "@ember/template";
 import Form from "discourse/components/form";
 import { ajax } from "discourse/lib/ajax";
 import { popupAjaxError } from "discourse/lib/ajax-error";
@@ -75,12 +74,15 @@ export default class UserCosmeticsAdminForm extends Component {
 
   get previewStyle() {
     if (this.rawImageUrl) {
-      return `background-image: url("${this.rawImageUrl}");`;
+      const url = this.rawImageUrl.replace(/["\\\n\r]/g, "");
+      return trustHTML(`background-image: url("${url}");`);
     }
     if (this.gradientFrom && this.gradientTo) {
-      return `background-image: linear-gradient(135deg, ${this.gradientFrom}, ${this.gradientTo});`;
+      return trustHTML(
+        `background-image: linear-gradient(135deg, ${this.gradientFrom}, ${this.gradientTo});`
+      );
     }
-    return "";
+    return trustHTML("");
   }
 
   get groupChoices() {

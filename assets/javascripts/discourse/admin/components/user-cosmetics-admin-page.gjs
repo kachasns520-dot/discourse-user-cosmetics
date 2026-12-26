@@ -1,9 +1,8 @@
 import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
-import { fn } from "@ember/helper";
-import { on } from "@ember/modifier";
 import { action } from "@ember/object";
 import { service } from "@ember/service";
+import { trustHTML } from "@ember/template";
 import DButton from "discourse/ui-kit/d-button";
 import { i18n } from "discourse-i18n";
 import UserCosmeticsDeleteItemModal from "./modal/user-cosmetics-delete-item.gjs";
@@ -23,10 +22,10 @@ export default class UserCosmeticsAdminPage extends Component {
     this.decorateItem(item)
   );
 
-  @tracked groups = this.args.model?.groups ?? [];
   @tracked activeKind = KINDS[0];
   @tracked editingItem = null;
   @tracked isNew = false;
+  groups = this.args.model?.groups ?? [];
   kinds = KINDS;
 
   get tabs() {
@@ -55,18 +54,22 @@ export default class UserCosmeticsAdminPage extends Component {
 
   previewStyleFor(item) {
     if (item.image_url) {
-      return `background-image: url("${item.image_url}");`;
+      const url = item.image_url.replace(/["\\\n\r]/g, "");
+      return trustHTML(`background-image: url("${url}");`);
     }
     if (item.gradient_from && item.gradient_to) {
-      return `background-image: linear-gradient(135deg, ${item.gradient_from}, ${item.gradient_to});`;
+      return trustHTML(
+        `background-image: linear-gradient(135deg, ${item.gradient_from}, ${item.gradient_to});`
+      );
     }
     const layerImage = (item.layers ?? []).find(
       (layer) => layer.image_url
     )?.image_url;
     if (layerImage) {
-      return `background-image: url("${layerImage}");`;
+      const url = layerImage.replace(/["\\\n\r]/g, "");
+      return trustHTML(`background-image: url("${url}");`);
     }
-    return "";
+    return trustHTML("");
   }
 
   @action

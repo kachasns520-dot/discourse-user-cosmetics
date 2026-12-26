@@ -5,7 +5,7 @@ export default {
   before: "inject-discourse-objects",
   initialize() {
     withPluginApi((api) => {
-      // Kullanıcı (user) modeline eklenecek veri alanı çok erken aşamada yüklenmeli.
+      // The cosmetics payload must be attached to the user model very early.
       if (typeof api.addModelField === "function") {
         api.addModelField("user", "cosmetics", { defaultValue: null });
       }

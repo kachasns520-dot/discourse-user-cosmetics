@@ -46,13 +46,20 @@ module ::DiscourseUserCosmetics
         allowed_item_ids = Set.new
         denied_item_ids = Set.new
 
-        entitlement_providers.each_value do |provider|
+        entitlement_providers.each do |name, provider|
           decisions =
-            provider.call(
-              user: user,
-              items: items,
-              usable_item_ids: usable_item_ids.dup,
-            )
+            begin
+              provider.call(
+                user: user,
+                items: items,
+                usable_item_ids: usable_item_ids.dup,
+              )
+            rescue StandardError => e
+              Rails.logger.error(
+                "[discourse-user-cosmetics] entitlement provider #{name} failed: #{e.class}: #{e.message}",
+              )
+              next
+            end
           next if decisions.nil?
 
           unless decisions.respond_to?(:each_pair)

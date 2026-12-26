@@ -94,8 +94,8 @@ module ::DiscourseUserCosmetics
           css << "  isolation: isolate; /* Keep the effect behind the post */\n"
           css << "  padding: 2px 6px;\n"
           css << "  border-radius: 6px;\n"
-          css << "  color: #ffffff !important;\n"
-          css << "  text-shadow: 0px 1px 2px #000000, 0px 0px 4px #000000, 0px 0px 8px #000000 !important;\n"
+          css << "  color: var(--primary) !important;\n"
+          css << "  text-shadow: 0px 1px 2px var(--secondary), 0px 0px 4px var(--secondary), 0px 0px 8px var(--secondary) !important;\n"
           css << "}\n"
 
           # The post transformer class is applied to the native `.names > span`
@@ -103,8 +103,8 @@ module ::DiscourseUserCosmetics
           # the legacy direct-link presentation without returning to a post
           # username selector.
           css << %(.#{post_nameplate_class} > a {\n)
-          css << "  color: #ffffff !important;\n"
-          css << "  text-shadow: 0px 1px 2px #000000, 0px 0px 4px #000000, 0px 0px 8px #000000 !important;\n"
+          css << "  color: var(--primary) !important;\n"
+          css << "  text-shadow: 0px 1px 2px var(--secondary), 0px 0px 4px var(--secondary), 0px 0px 8px var(--secondary) !important;\n"
           css << "}\n"
 
           css << %(.#{post_nameplate_class}::before, a.mention.#{mention_nameplate_class}::before, #{ambient_nameplate_selector}::before {\n)

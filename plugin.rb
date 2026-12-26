@@ -2,7 +2,7 @@
 
 # name: discourse-user-cosmetics
 # about: Native user cosmetics catalog with avatar frames, nameplates, user-card decorations, and layered profile effects.
-# version: 2.0.0
+# version: 2.0.1
 # authors: dupless54
 # url: https://github.com/dupless54/discourse-user-cosmetics
 # required_version: 3.1.0
@@ -18,12 +18,13 @@ register_asset "stylesheets/common/discourse-user-cosmetics-admin-native.scss"
 
 module ::DiscourseUserCosmetics
   PLUGIN_NAME = "discourse-user-cosmetics"
-  VERSION = "2.0.0"
+  VERSION = "2.0.1"
 end
 
 require_relative "lib/discourse_user_cosmetics/engine"
 
 after_initialize do
+
   # --- admin nav entry (Admin > Plugins > User Cosmetics) -----------------
   add_admin_route "discourse_user_cosmetics.title", "user-cosmetics"
 

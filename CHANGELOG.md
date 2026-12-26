@@ -2,7 +2,14 @@
 
 All notable changes to `discourse-user-cosmetics` are documented here.
 
-Release notes for 2.0.0.
+Release notes for 2.0.1.
+
+## [2.0.1] - 2026-12-26
+
+### Fixed
+
+- Isolated entitlement provider failures, refreshed showcase caches with user cache versions, and replaced hardcoded light/dark colors with native theme variables.
+- Removed Turkish locales and completed Simplified Chinese localization for default cosmetics.
 
 ## [2.0.0] - 2026-12-23
 

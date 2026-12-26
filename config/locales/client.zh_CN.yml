@@ -1,5 +1,14 @@
 zh_CN:
   js:
+    site_settings:
+      humanized_names:
+        discourse_user_cosmetics_enabled: 启用用户装扮
+        discourse_user_cosmetics_avatar_frames_enabled: 允许装备头像框
+        discourse_user_cosmetics_nameplates_enabled: 允许装备名牌
+        discourse_user_cosmetics_card_decorations_enabled: 允许装备卡片装饰
+        discourse_user_cosmetics_profile_effects_enabled: 允许装备资料页特效
+        discourse_user_cosmetics_frame_overhang_percent: 头像框外扩比例（%）
+        discourse_user_cosmetics_max_image_kb: 装扮图片大小上限（KB）
     discourse_user_cosmetics:
       title: "用户装扮"
 

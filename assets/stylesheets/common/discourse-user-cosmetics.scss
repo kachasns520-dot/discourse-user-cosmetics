@@ -17,7 +17,7 @@
   overflow: hidden;
   font-size: var(--font-down-1);
   font-weight: 700;
-  color: #fff;
+  color: rgb(255 255 255 / 95%);
   text-shadow: 0 1px 2px rgb(0, 0, 0, 0.35);
   isolation: isolate;
 
@@ -191,7 +191,7 @@
   .duc-card-banner-label {
     position: relative;
     z-index: 1;
-    color: #fff;
+    color: rgb(255 255 255 / 95%);
     font-size: var(--font-down-1);
     font-weight: 600;
     text-shadow: 0 1px 2px rgb(0, 0, 0, 0.5);

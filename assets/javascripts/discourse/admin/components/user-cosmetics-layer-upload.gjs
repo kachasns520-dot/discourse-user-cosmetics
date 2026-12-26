@@ -1,7 +1,7 @@
 import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
-import { on } from "@ember/modifier";
 import { action } from "@ember/object";
+import { trustHTML } from "@ember/template";
 import { ajax } from "discourse/lib/ajax";
 import { popupAjaxError } from "discourse/lib/ajax-error";
 import DButton from "discourse/ui-kit/d-button";
@@ -19,9 +19,10 @@ export default class UserCosmeticsLayerUpload extends Component {
 
   get previewStyle() {
     if (!this.imageUrl) {
-      return "";
+      return trustHTML("");
     }
-    return `background-image: url("${this.imageUrl}");`;
+    const url = this.imageUrl.replace(/["\\\n\r]/g, "");
+    return trustHTML(`background-image: url("${url}");`);
   }
 
   notify() {
